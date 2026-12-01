@@ -36,10 +36,12 @@ enum Event {
   "SELECT_DRIVE" = "SELECT_DRIVE",
 }
 
+// Mediator Contract
 interface CarMediator {
   notify(event: Event): void;
 }
 
+// Colleagues
 class Engine {
   constructor(private mediator: CarMediator) {}
 
@@ -70,6 +72,7 @@ class ClimateControl {
   }
 }
 
+// Concrete Mediator
 class CarController implements CarMediator {
   constructor(
     private dashboard: Dashboard,
